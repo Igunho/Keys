@@ -1,23 +1,24 @@
 package br.com.keys.keys_api.service;
 
-import br.com.keys.keys_api.exception.*;
-import br.com.keys.keys_api.model.dto.*;
-import br.com.keys.keys_api.model.entity.EmpresaEntity;
+
+
+import br.com.keys.keys_api.exception.AdminOutraEmpresaException;
+import br.com.keys.keys_api.exception.PermissaoNegadaException;
+import br.com.keys.keys_api.exception.SenhaIncorretaException;
+import br.com.keys.keys_api.exception.UsuarioInexistenteException;
+import br.com.keys.keys_api.model.dto.FindUserByIdResponse;
+import br.com.keys.keys_api.model.dto.FindAllUSersResponse;
+import br.com.keys.keys_api.model.dto.UpdateUserResponse;
+import br.com.keys.keys_api.model.dto.UpdateUserRequest;
+import br.com.keys.keys_api.model.dto.FIndAuthenticatedUserResponse;
+import br.com.keys.keys_api.model.dto.UpdateUserPasswordRequest;
 import br.com.keys.keys_api.model.entity.ReservaEntity;
-import br.com.keys.keys_api.model.entity.UsuarioEntity;
 import br.com.keys.keys_api.model.entity.UsuarioEntity;
 import br.com.keys.keys_api.repository.EmpresaRepository;
 import br.com.keys.keys_api.repository.ReservaRepository;
 import br.com.keys.keys_api.repository.UsuarioRepository;
-//import br.com.keys.keys_api.security.JwtService;
-//import br.com.keys.keys_api.security.UserDetailsImpl;
 import br.com.keys.keys_api.security.JwtService;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-//import org.springframework.security.authentication.AuthenticationManager;
-//import org.springframework.security.core.userdetails.User;
-//import org.springframework.security.core.userdetails.UserDetails;
-//import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 

@@ -1,6 +1,9 @@
 package br.com.keys.keys_api.service;
 
-import br.com.keys.keys_api.exception.*;
+import br.com.keys.keys_api.exception.EmailCadastradoException;
+import br.com.keys.keys_api.exception.SenhaIncorretaException;
+import br.com.keys.keys_api.exception.UsuarioInexistenteException;
+import br.com.keys.keys_api.exception.CodigoUsadoException;
 import br.com.keys.keys_api.model.dto.LoginRequestDTO;
 import br.com.keys.keys_api.model.dto.LoginResponseDTO;
 import br.com.keys.keys_api.model.dto.RegisterRequestDTO;
@@ -18,7 +21,6 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;

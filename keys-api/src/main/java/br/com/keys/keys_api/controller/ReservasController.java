@@ -1,31 +1,31 @@
 package br.com.keys.keys_api.controller;
 
-import br.com.keys.keys_api.model.dto.*;
-import org.springframework.beans.factory.ObjectProvider;
+
+import br.com.keys.keys_api.model.dto.AddReservationForListRequestDTO;
+import br.com.keys.keys_api.model.dto.AddReservationRequestDTO;
+import br.com.keys.keys_api.model.dto.AddReservationResponseDTO;
+import br.com.keys.keys_api.model.dto.ReservationListResponseDTO;
+import br.com.keys.keys_api.model.dto.MyEnterpriseReservationsResponseDTO;
+import br.com.keys.keys_api.model.dto.ReservationDTO;
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import org.springframework.security.core.Authentication;
 import br.com.keys.keys_api.model.entity.ReservaEntity;
-import br.com.keys.keys_api.model.entity.SalaEntity;
-import br.com.keys.keys_api.model.entity.UsuarioEntity;
 import br.com.keys.keys_api.repository.ReservaRepository;
-import br.com.keys.keys_api.repository.SalaRepository;
-import br.com.keys.keys_api.repository.UsuarioRepository;
-import br.com.keys.keys_api.service.MqttService;
 import br.com.keys.keys_api.service.ReservaService;
-import br.com.keys.keys_api.service.UsuarioService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cglib.core.Local;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
 import java.util.List;
 
 @RestController
@@ -33,15 +33,12 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ReservasController {
     private final ReservaService reservaService;
-    private final ObjectProvider<MqttService> mqttServiceProvider; //apenas entrega o objeto se existir. Se não = null
-
     private final ReservaRepository reservaRepository;
-    private final UsuarioRepository usuarioRepository;
 
 
 
     @PostMapping("/criarReserva")
-    public ResponseEntity<AddReservationResponseDTO> criarReserva( @Valid @RequestBody AddReservationRequestDTO addReservationRequestDTO) {
+    public ResponseEntity<AddReservationResponseDTO> criarReserva(@Valid @RequestBody AddReservationRequestDTO addReservationRequestDTO) {
         AddReservationResponseDTO addReservationResponseDTO = this.reservaService.criarReserva(addReservationRequestDTO);
         return ResponseEntity.status(201).body(addReservationResponseDTO);
     }

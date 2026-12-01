@@ -1,9 +1,10 @@
 package br.com.keys.keys_api.service;
 
 import br.com.keys.keys_api.config.MqttConfig;
-import org.eclipse.paho.client.mqttv3.*;
+import org.eclipse.paho.client.mqttv3.MqttClient;
+import org.eclipse.paho.client.mqttv3.MqttException;
+import org.eclipse.paho.client.mqttv3.MqttMessage;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 import java.nio.charset.StandardCharsets;
 
@@ -32,14 +33,9 @@ public class MqttService {
         }
 
         try {
-            MqttMessage mqttMessage = new MqttMessage(
-                    mensagem.getBytes(StandardCharsets.UTF_8)
-            );
-
+            MqttMessage mqttMessage = new MqttMessage(mensagem.getBytes(StandardCharsets.UTF_8));
             mqttMessage.setQos(1);
-
             client.publish(topicoComando, mqttMessage);
-
             System.out.println("MQTT publicado com sucesso!");
             System.out.println("Tópico: " + topicoComando);
             System.out.println("Mensagem: " + mensagem);

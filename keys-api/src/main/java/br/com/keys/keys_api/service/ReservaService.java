@@ -2,7 +2,11 @@ package br.com.keys.keys_api.service;
 
 import br.com.keys.keys_api.enums.StatusReservaEnum;
 import br.com.keys.keys_api.exception.ErrosEfetivarReservaException;
-import br.com.keys.keys_api.model.dto.*;
+import br.com.keys.keys_api.model.dto.AddReservationForListRequestDTO;
+import br.com.keys.keys_api.model.dto.AddReservationRequestDTO;
+import br.com.keys.keys_api.model.dto.MyEnterpriseReservationsResponseDTO;
+import br.com.keys.keys_api.model.dto.AddReservationResponseDTO;
+import br.com.keys.keys_api.model.dto.ReservationDTO;
 import br.com.keys.keys_api.model.entity.ReservaEntity;
 import br.com.keys.keys_api.model.entity.SalaEntity;
 import br.com.keys.keys_api.model.entity.UsuarioEntity;
@@ -10,6 +14,17 @@ import br.com.keys.keys_api.repository.ReservaRepository;
 import br.com.keys.keys_api.repository.SalaRepository;
 import br.com.keys.keys_api.repository.UsuarioRepository;
 import java.time.Duration;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.security.core.Authentication;
@@ -18,8 +33,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.time.*;
-import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -148,7 +161,7 @@ public class ReservaService {
         return minhasReservas;
     }
 
-    public ReservationDTO verReserva( Integer id){
+    public ReservationDTO verReserva(Integer id){
         ReservationDTO reservationDTO;
         ReservaEntity rev = reservaRepository.findBycdreserva(id);
         if(rev == null){
@@ -346,10 +359,14 @@ public class ReservaService {
                 Duration intervalo = Duration.between(inicioNoFuso,agoraNoFuso);
                 if(intervalo.toMinutes() == 30 || inicioNoFuso.equals(agoraNoFuso) || agoraNoFuso.isAfter(inicioNoFuso) && agoraNoFuso.isBefore(fimNoFuso)){
                     if(usuario.getReservas().get(0).getStatusReserva().equals(StatusReservaEnum.ESPERANDO_EFETIVACAO)){
-                        if (mqttService != null) mqttService.iniciarReserva(usuario.getReservas().get(0).getSalaEntity().getCd()); //só roda se o mqtt tiver ativado
+                        if (mqttService != null){
+                            mqttService.iniciarReserva(usuario.getReservas().get(0).getSalaEntity().getCd()); //só roda se o mqtt tiver ativado
+                        }
                         System.out.println("Comando enviado: " + usuario.getReservas().get(0).getSalaEntity().getNome());
                     }else if(usuario.getReservas().get(0).getStatusReserva().equals(StatusReservaEnum.EFETIVADA)){
-                        if (mqttService != null) mqttService.finalizarReserva(usuario.getReservas().get(0).getSalaEntity().getCd()); //mesma coisa
+                        if (mqttService != null) {
+                            mqttService.finalizarReserva(usuario.getReservas().get(0).getSalaEntity().getCd()); //mesma coisa
+                        }
                     }else{contadorerros.set(0, contadorerros.get(0)+1);}
                 }else{contadorerros.set(1, contadorerros.get(1)+1);}
             }else{
@@ -383,7 +400,9 @@ public class ReservaService {
                         }
                     }else if(MaisProxima.getStatusReserva().equals(StatusReservaEnum.EFETIVADA)){
 
-                        if (mqttService != null) mqttService.finalizarReserva(MaisProxima.getCdreserva()); //mesma coisa
+                        if (mqttService != null){
+                            mqttService.finalizarReserva(MaisProxima.getCdreserva()); //mesma coisa
+                        }
 
                     }else{
                         contadorerros.set(0, contadorerros.get(0)+1);
@@ -394,12 +413,16 @@ public class ReservaService {
             }
 
             if(contadorerros.get(0)>0){
-                if (mqttService != null) mqttService.informarErro(); //mesma ideia aqui
+                if (mqttService != null){
+                    mqttService.informarErro(); //mesma ideia aqui
+                }
                 throw new ErrosEfetivarReservaException("Nenhuma reserva feita hoje");
             }
             if(contadorerros.get(1)>0){
 
-                if (mqttService != null) mqttService.informarErro(); //....
+                if (mqttService != null) {
+                    mqttService.informarErro(); //....
+                }
 
                 throw new ErrosEfetivarReservaException("Nenhuma reserva nesse horário, consulte o seu cronograma ou a sua administração.");
             }

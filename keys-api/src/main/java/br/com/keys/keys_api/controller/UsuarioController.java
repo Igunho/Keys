@@ -1,17 +1,24 @@
 package br.com.keys.keys_api.controller;
 
-import br.com.keys.keys_api.model.dto.*;
-//import br.com.keys.keys_api.security.JwtService;
-//import br.com.keys.keys_api.service.AuthService;
-import br.com.keys.keys_api.model.entity.UsuarioEntity;
+
+import br.com.keys.keys_api.model.dto.FindAllUSersResponse;
+import br.com.keys.keys_api.model.dto.FindUserByIdResponse;
+import br.com.keys.keys_api.model.dto.UpdateUserRequest;
+import br.com.keys.keys_api.model.dto.UpdateUserResponse;
 import br.com.keys.keys_api.service.UsuarioService;
-import jakarta.persistence.GeneratedValue;
+import br.com.keys.keys_api.model.dto.UpdateUserPasswordRequest;
+import br.com.keys.keys_api.model.dto.FIndAuthenticatedUserResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.apache.coyote.Response;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import java.util.List;
 
 @RestController
@@ -51,13 +58,6 @@ public class UsuarioController {
         this.usuarioService.atualizarSenhaUsuario(updateUserPasswordRequest, id, token);
         return ResponseEntity.noContent().build();
     }
-
-    /* Vc disse que ia fazer a recuperação de senha via email, Edson!
-    @PatchMapping("/usuarios/alterarSenha") String updateSenhaByEmail(@RequestBody UpdateSenhaByEmailRequest updateSenhaByEmailRequest) {
-        UpdateSenhaByEmailResponse updateSenhaByEmailResponse = this.usuarioService.updateSenhaByEmail(updateSenhaByEmailRequest);
-        return "";
-    }
-     */
 
     //Eu precisava de algo pra conseguir os dados do usuário logado no mobile, minha solução foi isso aqui
     @GetMapping("/usuario/perfil")

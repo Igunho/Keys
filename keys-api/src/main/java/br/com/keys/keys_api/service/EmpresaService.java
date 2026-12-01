@@ -42,4 +42,13 @@ public class EmpresaService {
 
         this.empresaRepository.deleteById(cnpj);
     }
+
+    //Criado exclusivamente para os testes automatizados
+    public String encontrarEmpresa(String cnpj) {
+        if(cnpj.trim().isEmpty()) {
+            throw new RuntimeException("Essa empresa não existe! Envie um cnpj concreto!");
+        }else{
+            return this.empresaRepository.findById(cnpj).get().getNm_empresa();
+        }
+    }
 }

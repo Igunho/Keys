@@ -3,10 +3,14 @@ package br.com.keys.keys_api.controller;
 import br.com.keys.keys_api.model.dto.SolicitarRecuperacaoDTO;
 import br.com.keys.keys_api.model.dto.RedefinirSenhaDTO;
 import br.com.keys.keys_api.service.RecuperacaoService;
-import br.com.keys.keys_api.service.UsuarioService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import java.util.Map;
 import java.util.List;
 
@@ -16,7 +20,7 @@ import java.util.List;
 public class EsqueciSenhaController {
 
     private final RecuperacaoService recuperacaoSenhaService;
-    private final UsuarioService usuarioService;
+
     @PostMapping("/esqueci-senha")
     public ResponseEntity<?> solicitarRecuperacao(@RequestBody SolicitarRecuperacaoDTO dto) {
         recuperacaoSenhaService.solicitarRecuperacao(dto.email());

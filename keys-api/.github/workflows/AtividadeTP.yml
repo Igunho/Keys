@@ -1,0 +1,86 @@
+name: TP - CI/CD
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build_keys:
+    name: Build do Keys
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build da aplicação
+      - run: mvnw clean package
+
+  avaliacao_vulnerabilidade:
+    needs: build_keys
+    name: Avaliação de Vulnerabilidades
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Verificar vulnerabilidades
+        run: ./mvnw org.owasp:dependency-check-maven:13.0.0:check
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+
+  lint:
+    name: Analise de codigo Java
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Executar Checkstyle (Lint)
+        run: mvnw checkstyle:check
+
+  testes_unitarios:
+      needs: lint
+      name: Testes unitarios
+      runs-on: ubuntu-latest
+      steps:
+        - name: Baixar o código
+          uses: actions/checkout@v4
+
+        - name: Configurar Java
+          uses: actions/setup-java@v4
+          with:
+            distribution: temurin
+            java-version: '17'
+            cache: maven
+
+        - name: Verificar vulnerabilidades
+          run: mvnw tests
+  teste_cobertura:
+    needs: testes_unitarios
+    name: Teste de cobertura
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Realizando teste de cobertura
+        run: mvnw clean verify
