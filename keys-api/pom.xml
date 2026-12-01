@@ -217,7 +217,7 @@
 				<version>13.0.0</version>
 
 				<configuration>
-					<nvdApiKeyEnvironmentVariable>NVD_API_KEY</nvdApiKeyEnvironmentVariable>
+					<nvdApiKey>${nvd.apiKey}</nvdApiKey>
 					<failBuildOnCVSS>0.0</failBuildOnCVSS>
 					<!--Futuramente arrumar os problemas de vulnerabilidade e colocar 7.0 no lugar de 0.0-->
 				</configuration>
