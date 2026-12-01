@@ -115,7 +115,7 @@ jobs:
         run: ./mvnw clean verify
 
   rodar_container:
-      needs: [teste_cobertura,testes_unitarios,lint,avaliacao_vulnerabilidade,build_keys]
+      needs: [teste_cobertura,build_keys]
       name: Criar e rodar container
       runs-on: ubuntu-latest
       defaults:
