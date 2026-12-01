@@ -1,5 +1,5 @@
 services:
-  backend:
+  db:
     image: postgres:latest
     environment:
       POSTGRES_PASSWORD: postgres
@@ -9,6 +9,22 @@ services:
       - '5432:5432'
     volumes:
       - db:/var/lib/postgresql
+  backend:
+    build:
+      dockerfile: Dockerfile.api
+    image: keys-api:latest
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-db_keys}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-postgres}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - '8080:8080'
+  web:
+    build:
+      dockerfile: Dockerfile.web
+    image: keys-web:latest
+    ports:
+      - '5173:5173'
 
 volumes:
   db:
