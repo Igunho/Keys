@@ -36,7 +36,7 @@ jobs:
       - name: Build e push da imagem docker
         uses: docker/build-push-action@v6
         with:
-          context: ..
+          context: .
           file: Dockerfile.api
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/keys-api:latest
@@ -95,7 +95,7 @@ jobs:
             cache: maven
 
         - name: Verificar vulnerabilidades
-          run: ./mvnw tests
+          run: ./mvnw test
   teste_cobertura:
     needs: testes_unitarios
     name: Teste de cobertura
@@ -120,7 +120,7 @@ jobs:
       runs-on: ubuntu-latest
       defaults:
         run:
-          working-directory: .
+          working-directory: ..
       steps:
         - name: Baixar o código
           uses: actions/checkout@v4
